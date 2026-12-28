@@ -26,18 +26,47 @@
         max-height: 400px; /* Optional: Limit image height */
       }
 
-      #top h1 {
+      #top h2 {
         font-size: 2em; /* Optional: Increase font size */
         color: #333; /* Optional: Set text color */
         margin-bottom: 20px; /* Add space between text and image */
         
       }
+      #top h1 {
+        position: relative;
+        text-align: center;
+        font: 800 2rem system-ui, sans-serif;
+        color: transparent;
+        cursor: pointer;
+      }
+      h1::before,
+      h1::after {
+        content: attr(data-text);
+        position: absolute;
+        left: 0;
+        color: rgb(237, 61, 12);
+        transition: transform 0.4s;
+      }
+      h1::before {
+        clip-path: inset(0 0 49% 0);
+      }
+      h1::after {
+        clip-path: inset(50% 0 0 0);
+      }
+       h1:hover::before {
+       transform: translateY(-10px);
+      }
+       h1:hover::after {
+       transform: translateY(10px);
+      }
+
     </style>
   </head>
   <body>
     <div class="container">
       <div id="top">
-        <h1 style="text-decoration:  underline  indigo;"></h1>
+        <h1 data-text="BORED?!"></h1>
+        <h2 style="text-decoration:  underline  indigo;"></h2>
       </div>
       <div class="main-image">
         <img id="img"  alt="Main Image">
@@ -59,7 +88,7 @@ async function getImg() {
   async function displayActivity() {
     try {
       const data = await getActivity();
-      document.getElementById("top").querySelector("h1").textContent = data.activity;
+      document.getElementById("top").querySelector("h2").textContent = data.activity;
       console.log(data);            // shows the object, expandable in DevTools
       console.log(typeof data);     // "object"
       console.log(data.activity);   // the actual string you want  
